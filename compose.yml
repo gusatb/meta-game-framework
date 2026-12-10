@@ -1,0 +1,19 @@
+# Standalone meta-game-framework deployment example (single container, ~512 MB RAM).
+# Copy `.env.example` to `.env`, fill in required secrets, then run `docker compose up -d`.
+
+services:
+  meta:
+    build: .
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:${PORT:-8000}:${PORT:-8000}"
+    volumes:
+      - meta_data:/data
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  meta_data:

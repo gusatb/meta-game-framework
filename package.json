@@ -1,0 +1,68 @@
+{
+  "name": "meta-game-framework",
+  "version": "0.3.0",
+  "description": "Self-contained meta-game server and client SDK for passwordless auth, lobbies, friends, presence, and chat over SQLite",
+  "license": "MIT",
+  "author": "Gustav Kristiansen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gusatb/meta-game-framework.git"
+  },
+  "homepage": "https://github.com/gusatb/meta-game-framework#readme",
+  "bugs": {
+    "url": "https://github.com/gusatb/meta-game-framework/issues"
+  },
+  "keywords": [
+    "multiplayer",
+    "game-server",
+    "lobby",
+    "chat",
+    "presence",
+    "sqlite",
+    "websocket",
+    "jwt",
+    "passwordless"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server/index.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js"
+    },
+    "./standalone": {
+      "types": "./dist/standalone/server.d.ts",
+      "import": "./dist/standalone/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "clean": "rm -rf dist",
+    "start": "node dist/standalone/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/ws": "^8.5.14",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.7"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+test
+examples
+.git
+.env
+data
+*.db
+*.db-wal
+*.db-shm
+compose.yml
+CHANGELOG.md
+LICENSE
+README.md
+vitest.config.ts
